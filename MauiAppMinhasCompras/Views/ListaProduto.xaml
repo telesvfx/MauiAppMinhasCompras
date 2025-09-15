@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMinhasCompras.Views.ListaProduto"
+             Title="Produtos">
+
+    <!-- Toolbar (botão novo produto) -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Novo"
+                     Order="Primary"
+                     Priority="0"
+                     Clicked="ToolbarItem_Clicked" />
+    </ContentPage.ToolbarItems>
+
+    <StackLayout Padding="10">
+
+        <!-- SearchBar para digitar a busca -->
+        <SearchBar x:Name="searchBar"
+                   Placeholder="Buscar produto..."
+                   TextChanged="SearchBar_TextChanged"/>
+
+        <!-- Lista que mostra os produtos com context actions (Editar / Deletar) -->
+        <ListView x:Name="ListaProdutos"
+                  ItemsSource="{Binding Produtos}"
+                  ItemTapped="ListaProdutos_ItemTapped"
+                  SeparatorVisibility="Default">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding Descricao}"
+                              Detail="{Binding Preco, StringFormat='R$ {0:F2}'}">
+                        <TextCell.ContextActions>
+                            <MenuItem Text="Editar"
+                                      CommandParameter="{Binding .}"
+                                      Clicked="EditarMenu_Clicked" />
+                            <MenuItem Text="Deletar"
+                                      IsDestructive="True"
+                                      CommandParameter="{Binding .}"
+                                      Clicked="DeletarMenu_Clicked" />
+                        </TextCell.ContextActions>
+                    </TextCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+    </StackLayout>
+</ContentPage>
